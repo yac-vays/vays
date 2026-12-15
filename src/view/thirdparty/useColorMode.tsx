@@ -24,22 +24,50 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **/
-import { useEffect } from 'react';
-import useLocalStorage from './useLocalStorage';
+import { useEffect, useState } from 'react';
 import { disableDarkMode, enableDarkMode } from '../../session/color';
 
-const useColorMode = () => {
-  const [colorMode, setColorMode] = useLocalStorage('color-theme', 'light');
+type ColorMode = 'light' | 'dark';
+
+// Written only on an explicit switch; without it the OS/browser preference applies.
+const STORAGE_KEY = 'colorMode';
+// Its value was stored even without a choice, so only 'dark' is known to be one.
+const LEGACY_KEY = 'color-theme';
+
+// Missing in jsdom.
+const systemQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+
+function systemMode(): ColorMode {
+  return systemQuery?.matches ? 'dark' : 'light';
+}
+
+function storedMode(): ColorMode | null {
+  try {
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy !== null) {
+      localStorage.removeItem(LEGACY_KEY);
+      if (JSON.parse(legacy) === 'dark') localStorage.setItem(STORAGE_KEY, 'dark');
+    }
+    const v = localStorage.getItem(STORAGE_KEY);
+    return v === 'light' || v === 'dark' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+const useColorMode = (): [ColorMode, (mode: ColorMode) => void] => {
+  const [chosen, setChosen] = useState<ColorMode | null>(storedMode);
+  const [system, setSystem] = useState<ColorMode>(systemMode);
+  const colorMode = chosen ?? system;
 
   useEffect(() => {
-    const className = 'dark';
-    const bodyClass = window.document.body.classList;
+    const onChange = () => setSystem(systemMode());
+    systemQuery?.addEventListener('change', onChange);
+    return () => systemQuery?.removeEventListener('change', onChange);
+  }, []);
 
-    if (colorMode === 'dark') {
-      bodyClass.add(className);
-    } else {
-      bodyClass.remove(className);
-    }
+  useEffect(() => {
+    document.body.classList.toggle('dark', colorMode === 'dark');
     // TODO: Do better than this.
     window.dispatchEvent(new Event('theme-switch'));
     if (colorMode === 'dark') {
@@ -48,6 +76,11 @@ const useColorMode = () => {
       disableDarkMode();
     }
   }, [colorMode]);
+
+  const setColorMode = (mode: ColorMode) => {
+    localStorage.setItem(STORAGE_KEY, mode);
+    setChosen(mode);
+  };
 
   return [colorMode, setColorMode];
 };

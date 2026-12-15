@@ -23,6 +23,7 @@ class ILocalStorage {
     'editorLayout',
     'editorSplitRatio',
     'numEntriesPerPage',
+    'colorMode',
   ];
 
   /**

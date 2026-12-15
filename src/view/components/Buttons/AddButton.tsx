@@ -30,7 +30,7 @@ const AddButton = ({ entityTypeName, yacBackendObject }: AddButtonProps) => {
           navigate(href);
         }}
         className="inline-flex items-center justify-center border border-primary text-center gap-2.5 font-medium text-primary rounded
-          bg-primary dark:bg-meta-4 cursor-pointer"
+          bg-primary cursor-pointer"
         style={{ right: 0, position: 'absolute' }}
       >
         <span>

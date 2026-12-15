@@ -66,17 +66,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --color-stroke: #E2E8F0;
   --color-dyn-bg: #ffffff;
 
-  /**
-   * Dark-mode component surfaces. Derived from the brand colour so dark mode is
-   * a dark version of the actual colour scheme (a dark brown by default, a dark
-   * blue for an ETH-blue primary, …) rather than a fixed blue-grey. Mixed into a
-   * neutral dark grey to keep them readable surfaces, not muddy near-black.
-   * Each is independently overridable via config.color.box* .
-   */
-  --color-box:        color-mix(in srgb, var(--color-primary) 18%, #1f1f1f);
-  --color-box-2:      color-mix(in srgb, var(--color-primary) 18%, #161616);
-  --color-box-input:  color-mix(in srgb, var(--color-primary) 20%, #303030);
-  --color-box-stroke: color-mix(in srgb, var(--color-primary) 20%, #2b2b2b);
+  /** Dark-mode component surfaces, neutral so any brand colour fits (config.color.box*). */
+  --color-box:        #1e1e1e;
+  --color-box-2:      #141414;
+  --color-box-input:  #2a2a2a;
+  --color-box-stroke: #333333;
 
   --color-danger: #DC3545;
   --color-danger-10: color-mix(in srgb, var(--color-danger) 10%, transparent);

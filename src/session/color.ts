@@ -1,7 +1,7 @@
 import { getCachedConfig } from '../model/config';
 import { AppConfig, ThemeNeutrals } from '../utils/types/config';
 
-/** A resolved neutral palette: CSS colour values (hex or e.g. color-mix(...)). */
+/** A resolved neutral palette (CSS colour values). */
 type ResolvedNeutrals = Record<keyof Required<ThemeNeutrals>, string>;
 
 /**
@@ -9,10 +9,6 @@ type ResolvedNeutrals = Record<keyof Required<ThemeNeutrals>, string>;
  * branding. Any field can be overridden per deployment via
  * `config.color.light` / `config.color.dark`. These must stay in sync with the
  * `:root` defaults declared in `view/styles/style.css` (used before JS runs).
- *
- * The dark page background and stroke are *derived from the brand colour* (like
- * the component surfaces in style.css), so dark mode is a dark version of the
- * actual colour scheme rather than a fixed blue-grey.
  */
 const LIGHT_DEFAULTS: ResolvedNeutrals = {
   font: '#000000',
@@ -24,9 +20,9 @@ const LIGHT_DEFAULTS: ResolvedNeutrals = {
 const DARK_DEFAULTS: ResolvedNeutrals = {
   font: '#FFFFFF',
   fontInverted: '#000000',
-  fontReduced: '#AEB7C0',
-  stroke: 'color-mix(in srgb, var(--color-primary) 20%, #2b2b2b)',
-  background: 'color-mix(in srgb, var(--color-primary) 18%, #1c1c1c)',
+  fontReduced: '#A1A1AA',
+  stroke: '#333333',
+  background: '#141414',
 };
 
 function setVar(name: string, value?: string) {

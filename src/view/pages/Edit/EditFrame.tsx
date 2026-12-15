@@ -113,12 +113,11 @@ const EditFrame = ({
     leftDisabled,
     rightDisabled,
   } = useSplitLayout(containerRef, panesRef);
-  // Dim the inactive pane (only meaningful when both are shown). The overlay
-  // whitens in light mode and darkens in dark mode; pointer-events stay off so a
-  // click reaches the pane and focuses it (which removes the dim).
+  // Dim the inactive pane (only meaningful when both are shown) by fading it
+  // into the surface; pointer-events stay off so a click focuses the pane.
   const dimOverlay =
     'pointer-events-none absolute inset-0 z-10 bg-white/50 transition-opacity ' +
-    'duration-200 dark:bg-black/40';
+    'duration-200 dark:bg-boxdark/60';
 
   useEffect(() => {
     setValidityListener(setIsValid);

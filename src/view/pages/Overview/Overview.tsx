@@ -88,7 +88,7 @@ const Overview: React.FC<OverviewPageProps> = ({ backends }: OverviewPageProps) 
       <PageHeaderTitle title={title} subText={subText}>
         {hasDescription && (
           <button
-            className={`${circleBtn} ${showDescription ? 'bg-primary! text-white!' : ''}`}
+            className={`${circleBtn} ${showDescription ? 'bg-primary! text-primary-font!' : ''}`}
             title={showDescription ? 'Hide description' : 'Show description'}
             onClick={toggleDescription}
           >

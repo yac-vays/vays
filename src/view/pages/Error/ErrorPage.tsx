@@ -16,7 +16,7 @@ const ErrorPage = () => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               onClick={() => history.back()}
-              className="block cursor-pointer py-2 px-4 text-white font-medium bg-primary duration-150 hover:opacity-70 rounded-lg"
+              className="block cursor-pointer py-2 px-4 text-primary-font font-medium bg-primary duration-150 hover:opacity-70 rounded-lg"
             >
               Go back
             </a>

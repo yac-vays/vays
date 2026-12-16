@@ -12,14 +12,12 @@ type ResolvedNeutrals = Record<keyof Required<ThemeNeutrals>, string>;
  */
 const LIGHT_DEFAULTS: ResolvedNeutrals = {
   font: '#000000',
-  fontInverted: '#FFFFFF',
   fontReduced: '#64748B',
   stroke: '#E2E8F0',
   background: '#FFFFFF',
 };
 const DARK_DEFAULTS: ResolvedNeutrals = {
   font: '#FFFFFF',
-  fontInverted: '#000000',
   fontReduced: '#A1A1AA',
   stroke: '#333333',
   background: '#141414',
@@ -32,7 +30,6 @@ function setVar(name: string, value?: string) {
 /** Apply the mode-specific neutral colours, config overrides taking precedence. */
 function applyNeutrals(defaults: ResolvedNeutrals, override?: ThemeNeutrals) {
   setVar('--color-plainfont', override?.font ?? defaults.font);
-  setVar('--color-plainfont-inv', override?.fontInverted ?? defaults.fontInverted);
   setVar('--color-reducedfont', override?.fontReduced ?? defaults.fontReduced);
   setVar('--color-stroke', override?.stroke ?? defaults.stroke);
   setVar('--color-dyn-bg', override?.background ?? defaults.background);
@@ -50,6 +47,7 @@ export function setColors(config: AppConfig) {
 
   setVar('--color-primary', color.primary);
   setVar('--color-primary-highlighted', color.primaryHighlighted);
+  setVar('--color-primary-font', color.primaryFont);
   setVar('--color-danger', color.danger);
   setVar('--color-box', color.box);
   setVar('--color-box-2', color.boxAlt);

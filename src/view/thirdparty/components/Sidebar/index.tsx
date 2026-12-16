@@ -99,9 +99,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen, backendList }: SidebarProps) => 
           aria-expanded={sidebarOpen}
           className="block lg:hidden"
         >
-          {/* bodydark1 = the same #dee4ee the sidebar's (+) buttons use. */}
           <svg
-            className="fill-bodydark1"
+            className="fill-primary-font"
             width="20"
             height="18"
             viewBox="0 0 20 18"

@@ -104,9 +104,8 @@ span.flatpickr-weekday,
 }
 .flatpickr-day.selected,
 .flatpickr-day.startRange,
-.flatpickr-day.selected,
 .flatpickr-day.endRange {
-  @apply dark:text-white!;
+  @apply text-primary-font!;
 }
 .flatpickr-day.selected,
 .flatpickr-day.startRange,

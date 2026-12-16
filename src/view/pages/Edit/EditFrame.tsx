@@ -180,7 +180,7 @@ const EditFrame = ({
   const btnBase =
     'inline-flex items-center justify-center whitespace-nowrap rounded-sm border py-1.5 px-4 text-center font-medium';
   const btnEnabled =
-    'cursor-pointer border-black dark:border-meta-4 text-plainfont hover:bg-primary/90 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black';
+    'cursor-pointer border-black dark:border-meta-4 text-plainfont hover:bg-primary/90 hover:text-primary-font dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black';
   const btnDisabled = 'cursor-not-allowed border-stroke text-reducedfont opacity-50';
   // The overridden Commit is unmistakably a warning-styled action.
   const btnOverride =

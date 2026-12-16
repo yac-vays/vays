@@ -56,12 +56,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --color-primary-90: color-mix(in srgb, var(--color-primary) 90%, transparent);
 
   --color-primary-highlighted: #502d16;
+  /* Text/icons on primary and primary-highlighted surfaces, same in both modes. */
+  --color-primary-font: #FFFFFF;
 
   --color-background: color-mix(in srgb, var(--color-primary) 5% , white);
 
   /** Dynamically overwritten by the color mode (see session/color.ts) */
   --color-plainfont: #000000;
-  --color-plainfont-inv: #FFFFFF;
   --color-reducedfont: #64748B;
   --color-stroke: #E2E8F0;
   --color-dyn-bg: #ffffff;

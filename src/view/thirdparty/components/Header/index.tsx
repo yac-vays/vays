@@ -42,12 +42,12 @@ const Header = (props: {
               </span>
               <span className="absolute right-0 h-full w-full rotate-45">
                 <span
-                  className={`absolute left-2.5 top-0 block h-full w-0.5 rounded-xs bg-plainfont-inv delay-300 duration-200 ease-in-out ${
+                  className={`absolute left-2.5 top-0 block h-full w-0.5 rounded-xs bg-plainfont delay-300 duration-200 ease-in-out ${
                     !props.sidebarOpen && 'h-0! delay-[0]!'
                   }`}
                 ></span>
                 <span
-                  className={`delay-400 absolute left-0 top-2.5 block h-0.5 w-full rounded-xs bg-plainfont-inv duration-200 ease-in-out ${
+                  className={`delay-400 absolute left-0 top-2.5 block h-0.5 w-full rounded-xs bg-plainfont duration-200 ease-in-out ${
                     !props.sidebarOpen && 'h-0! delay-200!'
                   }`}
                 ></span>

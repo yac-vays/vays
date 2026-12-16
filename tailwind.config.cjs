@@ -42,7 +42,6 @@ module.exports = {
          * Commonly used colors, which will be changed by darkmode.
          */
         plainfont:    'var(--color-plainfont)', 
-        'plainfont-inv': 'var(--color-plainfont-inv)', 
         reducedfont:  'var(--color-reducedfont)', 
         stroke:       'var(--color-stroke)', 
         'bg': 'var(--color-dyn-bg)',
@@ -66,6 +65,7 @@ module.exports = {
         'primary-80': 'var(--color-primary-80)',
         'primary-90': 'var(--color-primary-90)',
         'primary-highlighted': 'var(--color-primary-highlighted)',
+        'primary-font': 'var(--color-primary-font)',
         background:   'var(--color-background)',
 
         /** Component background for dark mode. */
@@ -79,12 +79,6 @@ module.exports = {
         'meta-4':     'var(--color-box-input)', /** for thirdparty components */
         danger:       'var(--color-danger)',
         'danger-10':  'var(--color-danger-10)',
-
-        /**
-         * Misc
-         */
-        bodydark1:    '#DEE4EE',
-        bodydark2:    '#8A99AF',
       },
       fontSize: {
         'title-lg': ['28px', '35px'],

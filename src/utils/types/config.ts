@@ -11,8 +11,6 @@ export type EditorLayout = 'form' | 'yaml' | 'both';
 export interface ThemeNeutrals {
   /** Main text colour (`--color-plainfont`). */
   font?: HexColor;
-  /** Text on a primary-coloured surface (`--color-plainfont-inv`). */
-  fontInverted?: HexColor;
   /** Muted / secondary text (`--color-reducedfont`). */
   fontReduced?: HexColor;
   /** Border / divider colour (`--color-stroke`). */
@@ -31,6 +29,8 @@ export interface ColorConfig {
   primary?: HexColor;
   /** Hover/active variant of the primary colour. */
   primaryHighlighted?: HexColor;
+  /** Text and icons on primary / primaryHighlighted surfaces, in both modes. */
+  primaryFont?: HexColor;
   /** Colour used for destructive actions and errors. */
   danger?: HexColor;
   /** Dark-mode component surface (`boxdark`). */

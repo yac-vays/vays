@@ -48,6 +48,7 @@ export function setColors(config: AppConfig) {
   setVar('--color-primary', color.primary);
   setVar('--color-primary-highlighted', color.primaryHighlighted);
   setVar('--color-primary-font', color.primaryFont);
+  setVar('--color-primary-on-dark', color.primaryOnDark);
   setVar('--color-danger', color.danger);
   setVar('--color-box', color.box);
   setVar('--color-box-2', color.boxAlt);

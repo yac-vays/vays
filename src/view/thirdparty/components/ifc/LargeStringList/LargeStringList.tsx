@@ -100,7 +100,7 @@ const LargeStringList: React.FC<LargeStringProps> = ({
                     error
                       ? 'border-[#d32f2f]'
                       : isOpen()
-                        ? 'border-primary border-primary'
+                        ? 'border-primary-accent border-primary-accent'
                         : 'border-stroke dark:border-form-strokedark'
                   }`}
                 >

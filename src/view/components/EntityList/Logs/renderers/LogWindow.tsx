@@ -28,7 +28,7 @@ export const WindowButton = ({
     aria-label={title}
     disabled={disabled}
     onClick={onClick}
-    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 text-plainfont duration-300 enabled:hover:scale-110 enabled:hover:text-primary disabled:cursor-default disabled:opacity-40 dark:bg-meta-4 dark:text-white"
+    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 text-plainfont duration-300 enabled:hover:scale-110 enabled:hover:text-primary-accent disabled:cursor-default disabled:opacity-40 dark:bg-meta-4 dark:text-white"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

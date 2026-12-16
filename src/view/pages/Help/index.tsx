@@ -20,7 +20,7 @@ const ExternalLinkIcon = () => (
 const HelpLink = ({ label, href, text }: { label: string; href: string; text: string }) => (
   <p className="my-3">
     <span className="text-plainfont font-bold">{label}: </span>
-    <a href={href} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+    <a href={href} target="_blank" rel="noreferrer" className="text-primary-accent hover:underline">
       {text}
       <ExternalLinkIcon />
     </a>
@@ -100,7 +100,7 @@ const Help = () => {
                           href={backend.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-primary hover:underline"
+                          className="text-primary-accent hover:underline"
                         >
                           {backend.url}
                           <ExternalLinkIcon />

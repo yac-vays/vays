@@ -66,6 +66,7 @@ module.exports = {
         'primary-90': 'var(--color-primary-90)',
         'primary-highlighted': 'var(--color-primary-highlighted)',
         'primary-font': 'var(--color-primary-font)',
+        'primary-accent': 'var(--color-primary-accent)',
         background:   'var(--color-background)',
 
         /** Component background for dark mode. */

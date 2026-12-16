@@ -12,7 +12,7 @@ const Loader = ({ bgTransparent, neutral }: { bgTransparent?: boolean; neutral?:
     >
       <div
         className={`h-16 w-16 animate-spin rounded-full border-4 border-solid ${
-          neutral ? 'border-gray-400' : 'border-primary'
+          neutral ? 'border-gray-400' : 'border-primary-accent'
         } border-t-transparent`}
       ></div>
     </div>

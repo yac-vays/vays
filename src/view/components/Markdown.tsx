@@ -88,7 +88,7 @@ const MarkdownRender = ({
           a({ href, children }) {
             return (
               <a
-                className="text-primary hover:underline"
+                className="text-primary-accent hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={href}

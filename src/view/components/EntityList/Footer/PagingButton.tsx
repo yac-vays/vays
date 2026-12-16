@@ -25,7 +25,7 @@ const PagingButton = ({ buttonType, content, callback }: PagingButtonProps) => {
           <>
             <button
               onClick={callback}
-              className="border-b-4 border-primary flex cursor-pointer items-center justify-center rounded-sm p-1 px-3 hover:bg-primary-20"
+              className="border-b-4 border-primary-accent flex cursor-pointer items-center justify-center rounded-sm p-1 px-3 hover:bg-primary-20"
             >
               {content}
             </button>

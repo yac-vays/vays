@@ -54,7 +54,7 @@
 }
 .flatpickr-months .flatpickr-prev-month:hover svg,
 .flatpickr-months .flatpickr-next-month:hover svg {
-  @apply fill-primary!;
+  @apply fill-primary-accent!;
 }
 .flatpickr-calendar.arrowTop:before {
   @apply dark:border-b-boxdark!;

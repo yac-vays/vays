@@ -132,8 +132,8 @@ export const AgeSecretRenderer = (props: ControlProps) => {
 
   const inputClasses =
     'w-full rounded-md border bg-transparent px-5 py-2.5 outline-hidden ' +
-    'border-stroke focus:border-primary ' +
-    'dark:bg-meta-4 dark:focus:border-primary font-mono text-sm';
+    'border-stroke focus:border-primary-accent ' +
+    'dark:bg-meta-4 dark:focus:border-primary-accent font-mono text-sm';
 
   return (
     <div className="p-1">

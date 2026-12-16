@@ -2,13 +2,8 @@ import { MouseEvent as ReactMouseEvent, ReactNode, useRef, useState } from 'reac
 import { hashCode } from '../../utils/hashUtils';
 import { isModifiedClick } from '../../utils/navClick';
 import { GUIActionDropdownArg } from '../../utils/types/internal/actions';
-import { ICON_BUTTON_STYLE, iconButtonClassName } from './Buttons/IconButtonImage';
+import { ICON_BUTTON_STYLE, MaskIcon, iconButtonClassName } from './Buttons/IconButtonImage';
 import Popover from './Popover';
-
-// Color transform turning any (black) SVG icon into the same grey used for the
-// action buttons (see ActionButton.tsx).
-const GREY_ICON_FILTER =
-  'brightness(0) saturate(100%) invert(42%) sepia(24%) saturate(434%) hue-rotate(176deg) brightness(99%) contrast(85%)';
 
 // Minimum width of the opened dropdown menu (the trigger itself is just an icon).
 const MINWIDTH_DROPDOWN = 180; // px
@@ -50,7 +45,7 @@ const ActionDropdown = ({ actions, entityName, isLeft = false }: ActionDropdownP
       title="Other Actions"
     >
       <svg
-        className={`fill-current text-[#64748b] duration-300 ${isEmpty ? 'opacity-40' : 'group-hover/dropdown:scale-125'} ${
+        className={`fill-current text-reducedfont duration-300 ${isEmpty ? 'opacity-40' : 'group-hover/dropdown:scale-125'} ${
           open ? 'rotate-180' : ''
         }`}
         width="20"
@@ -121,10 +116,9 @@ const ActionDropdown = ({ actions, entityName, isLeft = false }: ActionDropdownP
               const itemInner = (
                 <>
                   {act.action.icon ? (
-                    <img
-                      style={{ height: 20, width: 20, filter: GREY_ICON_FILTER }}
-                      src={`data:image/svg+xml;utf8,${encodeURIComponent(act.action.icon)}`}
-                    />
+                    <span className="flex text-reducedfont">
+                      <MaskIcon icon={act.action.icon} size={20} />
+                    </span>
                   ) : (
                     <></>
                   )}

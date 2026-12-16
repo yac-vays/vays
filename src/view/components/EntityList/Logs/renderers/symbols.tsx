@@ -10,8 +10,8 @@ import { progressColor } from '../../../../../utils/logUtils';
 export const GREEN = '#10B981';
 export const RED = '#DC3545';
 export const AMBER = '#e0a100';
-/** Neutral symbols, the grey of the action button icons. */
-export const GREY = '#64748b';
+/** Neutral symbols, the muted text colour like the action button icons. */
+export const GREY = 'var(--color-reducedfont)';
 
 /** Paths of material symbols (viewBox 0 -960 960 960). */
 export const ICONS = {
@@ -67,7 +67,7 @@ export const SymbolIcon = ({ icon, color, size = 20 }: { icon: string; color: st
     viewBox="0 -960 960 960"
     width={size}
     height={size}
-    fill={color}
+    style={{ fill: color }}
     aria-hidden="true"
     className="duration-300 group-hover/symbol:scale-125"
   >
@@ -127,7 +127,7 @@ export const SymbolLoading = () => (
 );
 
 /** A log without entries. */
-export const SymbolNone = () => <SymbolIcon icon={ICONS.none} color="#94a3b8" size={16} />;
+export const SymbolNone = () => <SymbolIcon icon={ICONS.none} color={GREY} size={16} />;
 
 /** The colour of a progress (red to green, see `progressColor`). */
 export { progressColor };

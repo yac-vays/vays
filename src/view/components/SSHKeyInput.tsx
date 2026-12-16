@@ -173,7 +173,7 @@ const SSHKeyInput = ({
             />
             <div
               className={`grow min-w-0 flex flex-row w-full rounded-r-md border bg-bg pl-5 pr-2 py-2.5 outline-hidden ${
-                isEditable && enabled ? 'focus:border-primary' : 'border-stroke'
+                isEditable && enabled ? 'focus:border-primary-accent' : 'border-stroke'
               }`}
             >
               <input

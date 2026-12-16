@@ -31,6 +31,8 @@ export interface ColorConfig {
   primaryHighlighted?: HexColor;
   /** Text and icons on primary / primaryHighlighted surfaces, in both modes. */
   primaryFont?: HexColor;
+  /** Brand colour as text, icon or line in dark mode; default: primary lifted to a readable lightness. */
+  primaryOnDark?: HexColor;
   /** Colour used for destructive actions and errors. */
   danger?: HexColor;
   /** Dark-mode component surface (`boxdark`). */

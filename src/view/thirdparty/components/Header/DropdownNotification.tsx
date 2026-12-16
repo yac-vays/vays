@@ -42,7 +42,7 @@ const DropdownNotification = () => {
           }}
           to="#"
           title="Schema Warnings"
-          className="relative flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary dark:bg-meta-4 dark:text-white"
+          className="relative flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary-accent dark:bg-meta-4 dark:text-white"
         >
           <span
             className={`absolute -top-0.5 right-0 z-1 h-2 w-2 rounded-full bg-danger ${

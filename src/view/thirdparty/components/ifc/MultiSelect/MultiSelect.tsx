@@ -122,7 +122,7 @@ const MultiSelect: React.FC<DropdownProps> = ({
                   id="inputfieldSelect"
                   className={`relative flex rounded border  py-2 pl-3 pr-3 outline-hidden transition  dark:bg-form-input ${
                     isOpen()
-                      ? 'border-primary border-primary'
+                      ? 'border-primary-accent border-primary-accent'
                       : 'border-stroke dark:border-form-strokedark'
                   }`}
                 >
@@ -208,7 +208,7 @@ const MultiSelect: React.FC<DropdownProps> = ({
                           <div
                             className={`relative flex w-full items-center border-l-[3px]  p-2 pl-2 ${
                               selected.findIndex((v) => v === option.value) != -1
-                                ? 'border-primary'
+                                ? 'border-primary-accent'
                                 : 'border-transparent'
                             }`}
                           >

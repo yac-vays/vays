@@ -42,7 +42,7 @@ const DropdownUser = () => {
             setDropdownOpen(!dropdownOpen);
           }
         }}
-        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary dark:bg-meta-4 dark:text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary-accent dark:bg-meta-4 dark:text-white"
       >
         <svg
           className="fill-current"
@@ -64,7 +64,7 @@ const DropdownUser = () => {
             {email && <span className="break-all text-xs text-reducedfont">{email}</span>}
           </div>
           <button
-            className="flex items-center gap-3.5 px-6 py-4 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
+            className="flex items-center gap-3.5 px-6 py-4 text-sm font-medium duration-300 ease-in-out hover:text-primary-accent lg:text-base"
             onClick={() => {
               void logOut();
               setDropdownOpen(false);

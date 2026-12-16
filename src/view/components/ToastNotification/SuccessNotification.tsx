@@ -25,7 +25,7 @@ const SuccessNotification = ({
               height="24px"
               viewBox="0 -960 960 960"
               width="24px"
-              fill="#64748b"
+              className="fill-reducedfont"
               role="img"
               aria-label="Info"
             >
@@ -49,7 +49,7 @@ const SuccessNotification = ({
           <p className="text-sm font-medium text-reducedfont">{detail}</p>
           {link && (
             <button
-              className="mt-1 text-sm font-medium text-primary underline hover:opacity-80"
+              className="mt-1 text-sm font-medium text-primary-accent underline hover:opacity-80"
               onClick={(e) => {
                 // Keep the toast itself from swallowing/handling the click.
                 e.stopPropagation();

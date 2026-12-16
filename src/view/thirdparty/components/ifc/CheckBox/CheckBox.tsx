@@ -55,13 +55,13 @@ const Checkbox = ({
               isChecked &&
               (placeholder
                 ? 'border-stroke dark:border-form-strokedark'
-                : 'border-primary dark:border-white bg-primary-10 dark:bg-transparent')
+                : 'border-primary-accent bg-primary-10 dark:bg-transparent')
             }`}
             onClick={callback}
           >
             <span
               className={`${
-                placeholder ? 'text-reducedfont' : 'text-primary dark:text-white'
+                placeholder ? 'text-reducedfont' : 'text-primary-accent'
               } opacity-0 ${isChecked && 'opacity-100!'}`}
             >
               <svg

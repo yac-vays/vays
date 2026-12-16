@@ -210,7 +210,7 @@ class ConfirmAlert extends Component<ConfirmationModalProps, ConfirmationModalSt
                   <input
                     ref={this.textInputRef}
                     type="text"
-                    className="w-full rounded-md border border-stroke bg-bg px-5 py-2.5 outline-hidden focus:border-primary dark:focus:border-primary text-plainfont"
+                    className="w-full rounded-md border border-stroke bg-bg px-5 py-2.5 outline-hidden focus:border-primary-accent dark:focus:border-primary-accent text-plainfont"
                     placeholder={this.state.textInputPlaceholder}
                   />
                 </div>

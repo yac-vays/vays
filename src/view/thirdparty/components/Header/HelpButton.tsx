@@ -8,7 +8,7 @@ const HelpButton = () => {
         to="/help"
         title="Help"
         aria-label="Help"
-        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary dark:bg-meta-4 dark:text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary-accent dark:bg-meta-4 dark:text-white"
       >
         {/* Material Symbols "question_mark" — no circle: the button already is one */}
         <svg

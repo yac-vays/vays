@@ -139,7 +139,7 @@ const EntityListHeaderCell = ({
             onKeyDown={onSearchKeyDown}
             ref={inputBar}
             type="text"
-            className=" rounded-md border border-stroke px-3 py-1 outline-hidden focus:border-primary "
+            className=" rounded-md border border-stroke px-3 py-1 outline-hidden focus:border-primary-accent "
             style={{ maxWidth: inputMaxWidth, left: 0 }}
           />
         </div>

@@ -53,11 +53,11 @@ const AvailabilityBanner = ({ backendList }: { backendList: YACBackend[] }) => {
   return (
     <div
       role="status"
-      className="mb-4 flex items-start gap-3 rounded-xs border border-primary bg-primary-10 p-4 text-plainfont shadow-default"
+      className="mb-4 flex items-start gap-3 rounded-xs border border-primary-accent bg-primary-10 p-4 text-plainfont shadow-default"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        className="mt-0.5 shrink-0 fill-primary"
+        className="mt-0.5 shrink-0 fill-primary-accent"
         height="24px"
         viewBox="0 -960 960 960"
         width="24px"

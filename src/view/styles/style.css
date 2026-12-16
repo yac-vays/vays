@@ -58,6 +58,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --color-primary-highlighted: #502d16;
   /* Text/icons on primary and primary-highlighted surfaces, same in both modes. */
   --color-primary-font: #FFFFFF;
+  /* Brand colour as text, icon or line on the page surfaces. */
+  --color-primary-accent: var(--color-primary);
 
   --color-background: color-mix(in srgb, var(--color-primary) 5% , white);
 
@@ -75,4 +77,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   --color-danger: #DC3545;
   --color-danger-10: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+
+/* Lifted to a readable lightness on the dark surfaces, same hue. */
+body.dark {
+  --color-primary-accent: var(--color-primary-on-dark, color-mix(in oklab, var(--color-primary) 55%, white));
+}
+@supports (color: oklch(from red l c h)) {
+  body.dark {
+    --color-primary-accent: var(--color-primary-on-dark, oklch(from var(--color-primary) max(l, 0.72) c h));
+  }
 }

@@ -8,7 +8,7 @@ const DarkModeSwitcher = () => {
       <button
         title={colorMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         onClick={() => setColorMode(colorMode === 'light' ? 'dark' : 'light')}
-        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary dark:bg-meta-4 dark:text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke bg-primary-5 duration-300 hover:scale-110 hover:text-primary-accent dark:bg-meta-4 dark:text-white"
       >
         {/* Sun (shown in light mode) */}
         <svg

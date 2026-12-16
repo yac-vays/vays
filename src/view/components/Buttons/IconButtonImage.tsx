@@ -3,13 +3,21 @@
  * 'Links' columns).
  */
 
-// Color transform over to gray from any svg
-// https://stackoverflow.com/questions/42966641/how-to-transform-black-into-any-given-color-using-only-css-filters/43960991#43960991
-// https://codepen.io/sosuke/pen/Pjoqqp
-const GREY_FILTER =
-  'brightness(0) saturate(100%) invert(42%) sepia(24%) saturate(434%) hue-rotate(176deg) brightness(99%) contrast(85%)';
+/** An SVG string drawn in the current text colour (the SVG is only a mask). */
+export const MaskIcon = ({ icon, size, title }: { icon: string; size: number; title?: string }) => {
+  const mask = `url("data:image/svg+xml;utf8,${encodeURIComponent(icon)}") center / contain no-repeat`;
+  return (
+    <span
+      role={title ? 'img' : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      title={title}
+      className="inline-block shrink-0 bg-current"
+      style={{ width: size, height: size, mask, WebkitMask: mask }}
+    />
+  );
+};
 
-/** @param isLeft whether the button is the very left one of its row */
 /**
  * The look of an icon button (actions, links, the "other actions" dropdown).
  * Buttons next to each other form a group: only its outer corners are rounded.
@@ -50,18 +58,9 @@ const IconButtonImage = ({
     }`}
     style={{ width: '100%' }}
   >
-    {/* https://stackoverflow.com/questions/44900569/turning-an-svg-string-into-an-image-in-a-react-component */}
-    <img
-      title={title}
-      style={{
-        height: 30,
-        width: 30,
-        backgroundColor: 'rgba(0 0 0/0)',
-        filter: GREY_FILTER,
-        opacity: enabled ? 1 : 0.2,
-      }}
-      src={`data:image/svg+xml;utf8,${encodeURIComponent(icon)}`}
-    />
+    <span className="flex text-reducedfont" style={{ opacity: enabled ? 1 : 0.2 }}>
+      <MaskIcon icon={icon} size={30} title={title} />
+    </span>
   </div>
 );
 

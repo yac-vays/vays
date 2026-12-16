@@ -222,7 +222,7 @@ const EditFrame = ({
 
   const chevronBtn =
     'rounded-sm border border-stroke bg-white p-0.5 text-reducedfont enabled:hover:text-plainfont ' +
-    'enabled:hover:border-primary disabled:opacity-30 disabled:cursor-default dark:bg-boxdark dark:border-meta-4';
+    'enabled:hover:border-primary-accent disabled:opacity-30 disabled:cursor-default dark:bg-boxdark dark:border-meta-4';
 
   return (
     <section className="rounded-xs border border-stroke bg-white py-4 shadow-default dark:bg-boxdark">
@@ -293,7 +293,7 @@ const EditFrame = ({
             }`}
             style={{ width: DIVIDER_W }}
           >
-            <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-stroke dark:bg-meta-4 group-hover:bg-primary" />
+            <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-stroke dark:bg-meta-4 group-hover:bg-primary-accent" />
             {/* Only the buttons stop the drag; the grip / gaps remain draggable. */}
             <div className="relative z-10 flex flex-col items-center gap-1">
               <button

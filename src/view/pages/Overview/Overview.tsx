@@ -81,7 +81,7 @@ const Overview: React.FC<OverviewPageProps> = ({ backends }: OverviewPageProps) 
   // Circular icon button matching the other top-bar controls (dark mode, bell).
   const circleBtn =
     'flex h-10 w-10 items-center justify-center rounded-full border-[0.5px] border-stroke ' +
-    'bg-primary-5 hover:text-primary hover:scale-110 duration-300 dark:bg-meta-4 dark:text-white';
+    'bg-primary-5 hover:text-primary-accent hover:scale-110 duration-300 dark:bg-meta-4 dark:text-white';
 
   return (
     <>

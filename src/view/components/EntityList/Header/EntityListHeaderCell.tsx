@@ -133,13 +133,13 @@ const EntityListHeaderCell = ({
 
         {/* TODO: Get a more elegant solution than plain subtraction for the problem
           where the appearance of the input bar significantly reshapes the table columns. */}
-        <div className={`flex items-left ${openSearch ? 'block' : 'hidden'}`}>
+        <div className={`flex ${openSearch ? 'block' : 'hidden'}`}>
           <input
             onInput={onInput}
             onKeyDown={onSearchKeyDown}
             ref={inputBar}
             type="text"
-            className=" rounded-md border border-stroke px-3 py-1 outline-hidden focus:border-primary-accent "
+            className="rounded-md border border-stroke px-3 py-1 outline-hidden focus:border-primary-accent"
             style={{ maxWidth: inputMaxWidth, left: 0 }}
           />
         </div>

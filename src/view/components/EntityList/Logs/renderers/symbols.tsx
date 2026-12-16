@@ -120,7 +120,7 @@ export const SymbolWarning = () => (
 /** While the entries are being fetched. */
 export const SymbolLoading = () => (
   <div
-    className="h-4 w-4 animate-spin rounded-full border-2 border-solid border-[#a8a8a8] border-t-transparent"
+    className="h-4 w-4 animate-spin rounded-full border-2 border-solid border-reducedfont border-t-transparent"
     role="status"
     aria-label="Loading"
   />

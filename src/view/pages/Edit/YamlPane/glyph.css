@@ -1,11 +1,3 @@
-.error-line{
-    background-color: rgb(darkviolet/ 0.2) ;
-}
-
-.sticky-widget{
-    background-color: theme('colors.boxdark');
-}
-
 /* Diff-vs-original highlighting (added/changed lines green, removals flagged). */
 .diff-added-line{
     background-color: rgb(46 160 67 / 0.16);

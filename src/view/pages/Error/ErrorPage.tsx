@@ -8,7 +8,7 @@ const ErrorPage = () => {
         }}
       >
         <div className="max-w-lg mx-auto justify-center space-y-3 text-center">
-          <h3 className="font-lg text-plainfont font-bold">404 Error</h3>
+          <h3 className="text-plainfont font-bold">404 Error</h3>
           <div className="pb-4 text-5xl font-black text-plainfont">Page not found</div>
           <p className="font-medium">
             The page you are looking for could not be found or has been removed.

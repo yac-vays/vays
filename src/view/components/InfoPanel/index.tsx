@@ -25,7 +25,7 @@ const InfoPanel = ({
     <Popover anchor={children} openOnHover role="dialog" maxWidth={350} maxHeight={300}>
       {title ? (
         <div className="p-3">
-          <h4 className="text-center text-title-sm font-bold text-solid text-plainfont hyphens-auto">
+          <h4 className="text-center text-title-sm font-bold text-plainfont hyphens-auto">
             {title}
           </h4>
         </div>

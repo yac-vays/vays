@@ -13,7 +13,7 @@ const Tab = ({ index, label, currentTab, onClick, hasError }: TabProps) => {
         role="tab"
         tabIndex={0}
         aria-selected={index == currentTab}
-        className={`rounded-t-xl duration-300 cursor-pointer py-4 px-2 text-md font-medium hover:text-primary-accent md:text-base ${
+        className={`rounded-t-xl duration-300 cursor-pointer py-4 px-2 font-medium hover:text-primary-accent md:text-base ${
           index == currentTab
             ? 'border-primary-accent text-plainfont border-b-2 bg-primary-5'
             : 'border-transparent border-b-2 hover:translate-y-[-10px] opacity-70 hover:opacity-100'

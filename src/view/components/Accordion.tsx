@@ -22,12 +22,12 @@ function Accordion(props: {
           {/* React-collapsed does not like padding on the trigger element... */}
           <div className="pt-4">
             <div
-              className={`flex items-center justify-between border-b border-[#c9c9c9] pb-4 cursor-pointer ${
+              className={`flex items-center justify-between border-b border-stroke pb-4 cursor-pointer ${
                 props.reduced ? 'h-5' : 'h-10'
               }`}
               title={(isExpanded ? 'Collapse ' : 'Expand ') + props.title}
             >
-              <h4 className={`text-plainfont ${props.reduced ? 'text-md' : 'text-xl'}`}>
+              <h4 className={`text-plainfont ${props.reduced ? '' : 'text-xl'}`}>
                 {props.title}
               </h4>
               <div className={`duration-500 ${isExpanded ? '' : 'rotate-180'}`}>

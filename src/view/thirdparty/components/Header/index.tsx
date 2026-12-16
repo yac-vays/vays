@@ -10,7 +10,7 @@ const Header = (props: {
 }) => {
   const { setTitleEl, setActionsEl } = useHeaderSlots();
   return (
-    <header className="sticky top-0 z-50 flex w-full bg-white drop-shadow-1 dark:bg-boxdark dark:drop-shadow-none">
+    <header className="sticky top-0 z-50 flex w-full bg-white dark:bg-boxdark dark:drop-shadow-none">
       <div className="flex min-w-0 grow items-center justify-between gap-4 px-4 py-2.5 shadow-2 md:px-6 2xl:px-11">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
           {/* <!-- Hamburger Toggle BTN (small screens only) --> */}
@@ -20,10 +20,10 @@ const Header = (props: {
               e.stopPropagation();
               props.setSidebarOpen(!props.sidebarOpen);
             }}
-            className="z-99999 block shrink-0 rounded-xs border border-stroke bg-white p-1.5 shadow-xs  dark:bg-boxdark lg:hidden"
+            className="z-99999 block shrink-0 rounded-xs border border-stroke bg-white p-1.5 shadow-xs dark:bg-boxdark lg:hidden"
           >
             <span className="relative block h-5.5 w-5.5 cursor-pointer">
-              <span className="du-block absolute right-0 h-full w-full">
+              <span className="absolute right-0 h-full w-full">
                 <span
                   className={`relative left-0 top-0 my-1 block h-0.5 w-0 rounded-xs bg-plainfont delay-[0] duration-200 ease-in-out ${
                     !props.sidebarOpen && 'w-full! delay-300'

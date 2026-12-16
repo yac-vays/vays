@@ -7,12 +7,12 @@ const Loader = ({ bgTransparent, neutral }: { bgTransparent?: boolean; neutral?:
   return (
     <div
       className={`flex h-screen items-center justify-center ${
-        bgTransparent ? 'bg-transparent' : 'bg-white'
+        bgTransparent ? 'bg-transparent' : 'bg-bg'
       }`}
     >
       <div
         className={`h-16 w-16 animate-spin rounded-full border-4 border-solid ${
-          neutral ? 'border-gray-400' : 'border-primary-accent'
+          neutral ? 'border-reducedfont' : 'border-primary-accent'
         } border-t-transparent`}
       ></div>
     </div>

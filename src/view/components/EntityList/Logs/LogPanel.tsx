@@ -23,7 +23,7 @@ const LogPanel = ({
     <div className="relative w-max max-w-full">
       {/* <button className="absolute right-4 top-2">x</button> */}
       <div className="p-3">
-        <h4 className="text-center text-title-sm font-bold text-solid hyphens-auto">{title}</h4>
+        <h4 className="text-center text-title-sm font-bold hyphens-auto">{title}</h4>
         {description && (
           <div className="pt-1 px-2 text-sm text-reducedfont hyphens-auto">
             <MarkdownRender text={description} />
@@ -52,7 +52,7 @@ const LogPanel = ({
                       two are easy to tell apart; wide enough for "100%" and
                       nowrap so it never line-breaks. */}
                   {showProgress && (
-                    <div className="w-12 shrink-0 text-right tabular-nums whitespace-nowrap text-sm text-gray-500 opacity-70">
+                    <div className="w-12 shrink-0 text-right tabular-nums whitespace-nowrap text-sm text-reducedfont opacity-70">
                       {logEntry.progress != null ? (
                         `${logEntry.progress}%`
                       ) : (
@@ -77,7 +77,7 @@ const LogPanel = ({
                     </p>
                   </div>
                   {/* Relative time on the right. */}
-                  <div className="text-gray-500 shrink-0 text-right" title={timeTitle}>
+                  <div className="text-reducedfont shrink-0 text-right" title={timeTitle}>
                     <span className="block text-sm opacity-70 whitespace-nowrap">{timeDisplay}</span>
                   </div>
                 </div>,

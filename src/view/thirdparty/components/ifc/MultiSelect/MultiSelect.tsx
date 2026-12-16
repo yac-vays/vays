@@ -120,7 +120,7 @@ const MultiSelect: React.FC<DropdownProps> = ({
               >
                 <div
                   id="inputfieldSelect"
-                  className={`relative flex rounded border  py-2 pl-3 pr-3 outline-hidden transition  dark:bg-form-input ${
+                  className={`relative flex rounded border py-2 pl-3 pr-3 outline-hidden transition dark:bg-form-input ${
                     isOpen()
                       ? 'border-primary-accent border-primary-accent'
                       : 'border-stroke dark:border-form-strokedark'
@@ -188,10 +188,10 @@ const MultiSelect: React.FC<DropdownProps> = ({
               </div>
               <div
                 id="dropdown-multiselect"
-                className="relative w-full px-4 overflow-visible border-black flex z-40 drop-shadow-xl"
+                className="relative w-full px-4 overflow-visible flex z-40 drop-shadow-xl"
               >
                 <div
-                  className={`max-h-select absolute top-full left-0 z-40 w-full overflow-y-auto rounded bg-white shadow dark:bg-form-input ${
+                  className={` absolute top-full left-0 z-40 w-full overflow-y-auto rounded bg-white shadow dark:bg-form-input ${
                     isOpen() ? '' : 'hidden'
                   }`}
                   ref={dropdownRef}
@@ -206,7 +206,7 @@ const MultiSelect: React.FC<DropdownProps> = ({
                           onClick={() => select(option)}
                         >
                           <div
-                            className={`relative flex w-full items-center border-l-[3px]  p-2 pl-2 ${
+                            className={`relative flex w-full items-center border-l-[3px] p-2 pl-2 ${
                               selected.findIndex((v) => v === option.value) != -1
                                 ? 'border-primary-accent'
                                 : 'border-transparent'
@@ -220,7 +220,7 @@ const MultiSelect: React.FC<DropdownProps> = ({
                                   if (numOcc <= 1) return <></>;
 
                                   return (
-                                    <em className="r-0 ml-2 opacity-50">{numOcc} occurences</em>
+                                    <em className="ml-2 opacity-50">{numOcc} occurences</em>
                                   );
                                 })()}
                               </div>

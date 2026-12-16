@@ -43,7 +43,6 @@ export default async function editorErrorDecoration(
         ),
         options: {
           isWholeLine: false,
-          className: 'error-line',
           glyphMarginClassName: 'error-glyph',
           // Plain Markdown (no `isTrusted` / `supportHtml`): the message can
           // quote keys and values of the document, which must stay text.

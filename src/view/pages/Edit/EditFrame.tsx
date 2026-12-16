@@ -344,8 +344,8 @@ const EditFrame = ({
         </div>
 
         <div
-          className="relative flex items-center gap-2 group w-full shrink-0 mt-1 border-t"
-          style={{ height: 55, borderColor: '#ddddddaa' }}
+          className="relative flex items-center gap-2 group w-full shrink-0 mt-1 border-t border-stroke"
+          style={{ height: 55 }}
         >
           {/* Hidden entirely in read mode (not just the text): the stored file is
               shown verbatim, so validation findings are expected there and a
@@ -447,7 +447,7 @@ const EditFrame = ({
                   {isValidating ? (
                     <div
                       style={{ borderWidth: 3, right: 10 }}
-                      className=" h-4 w-4 animate-spin rounded-full border-2 border-solid border-grey border-t-transparent z-10"
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-solid border-reducedfont border-t-transparent z-10"
                     ></div>
                   ) : (
                     commitLabel

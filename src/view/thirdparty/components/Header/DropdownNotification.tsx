@@ -83,8 +83,8 @@ const DropdownNotification = () => {
             className={`absolute -right-27 mt-2.5 flex max-h-90 w-75 flex-col rounded-xs border border-stroke bg-white shadow-default dark:bg-boxdark sm:right-0 sm:w-80 drop-shadow-md`}
           >
             <div className="px-4.5 py-3 flex flex-row">
-              <h5 className="text-medium font-bold grow">Schema Warnings</h5>
-              <button className="right-0 text-medium" onClick={() => clearWarningMessageBuffer()}>
+              <h5 className="font-bold grow">Schema Warnings</h5>
+              <button className="right-0" onClick={() => clearWarningMessageBuffer()}>
                 Clear
               </button>
             </div>

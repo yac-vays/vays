@@ -156,7 +156,7 @@ const ActionDropdown = ({ actions, entityName, isLeft = false }: ActionDropdownP
                     >
                       <div
                         style={{ borderWidth: 3, top: 5, right: 0 }}
-                        className="absolute h-4 w-4 animate-spin rounded-full border-2 border-solid border-grey border-t-transparent ml-1 mt-0 pt-0"
+                        className="absolute h-4 w-4 animate-spin rounded-full border-2 border-solid border-reducedfont border-t-transparent ml-1 mt-0 pt-0"
                       ></div>
                     </div>
                   </div>

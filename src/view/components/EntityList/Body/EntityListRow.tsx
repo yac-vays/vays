@@ -109,7 +109,7 @@ const EntityListRow = ({
                 // TODO: Make this a bit more elegant, avoid such hard coded flags.
                 <td
                   key={`col-${i}`}
-                  className="pl-8:first-child border-stroke opacity-40"
+                  className="border-stroke opacity-40"
                   style={{ paddingRight: 40 }}
                   role="cell"
                 >
@@ -137,7 +137,7 @@ const EntityListRow = ({
               // TODO: Make this a bit more elegant, avoid such hard coded flags.
               <td
                 key={`col-${i}`}
-                className="pl-8:first-child border-stroke"
+                className="border-stroke"
                 style={{ paddingRight: 40 }}
                 role="cell"
               >
@@ -149,7 +149,7 @@ const EntityListRow = ({
             jsx.push(
               <td
                 key="logs"
-                className="pl-8:first-child border-stroke"
+                className="border-stroke"
                 // `width:1px` makes the auto-layout table shrink this column to its
                 // content (the symbols) instead of stretching it and leaving a large
                 // empty gap on the right. `paddingRight` gives the symbols a modest gap

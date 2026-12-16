@@ -51,7 +51,7 @@ export const LogContentStatus = ({
   if (state.kind === 'loading') {
     return (
       <div className="flex flex-1 items-center justify-center" role="status" aria-label="Loading">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-solid border-[#a8a8a8] border-t-transparent" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-solid border-reducedfont border-t-transparent" />
       </div>
     );
   }
@@ -61,7 +61,7 @@ export const LogContentStatus = ({
         <p className="font-medium text-plainfont">{state.message}</p>
         <button
           type="button"
-          className="rounded-sm border border-stroke bg-primary-5 py-2 px-4 text-center font-medium text-plain transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black"
+          className="rounded-sm border border-stroke bg-primary-5 py-2 px-4 text-center font-medium transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black"
           onClick={retry}
         >
           Retry

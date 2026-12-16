@@ -31,13 +31,13 @@ const SchemaWarningMessage = ({
     <div className={`border-l-8 border-${color}`}>
       <div className="flex flex-col gap-2.5 border-t border-stroke px-4.5 py-3 hover:bg-primary-2 dark:hover:bg-meta-4">
         <div className="text-sm">
-          <span className=" font-bold text-plainfont">{title}</span> {subtitle}
+          <span className="font-bold text-plainfont">{title}</span> {subtitle}
           <Accordion
             title="Show affected keys"
             reduced
             expanded={affectedKeys.length > 10 ? false : true}
           >
-            <ul className="border rounded-sm border-[#0000044] mt-1 p-0.5">
+            <ul className="border rounded-sm border-stroke mt-1 p-0.5">
               {(() => {
                 const jsx = [];
                 let i = 0;

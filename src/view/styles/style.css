@@ -4,11 +4,6 @@
 **/
 @import url('../thirdparty/styles/style.css');
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
-  -webkit-appearance: none;
-}
-
 :root {
   --toastify-font-family: satoshi;
   --toastify-toast-width: 490px;
@@ -19,25 +14,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   );
 
   --toastify-color-error: linear-gradient(
-      to right,
-      #ffb01d,
-      #DC3545
-      /* #ff4635 */
-      
-    );
-    /* #d70eff */
+    to right,
+    #ffb01d,
+    #DC3545
+  );
 }
 
 .Toastify__close-button>svg{
-  fill: blue!important;
+  fill: var(--color-reducedfont)!important;
   width:24px;
   height:24px;
 }
-
-:is(.dark .Toastify__close-button>svg){
-  fill: white!important;
-}
-
 
 :root{
   /* Default brand colour — the yac-vays.github.io reference branding.
@@ -48,12 +35,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --color-primary-10: color-mix(in srgb, var(--color-primary) 10%, transparent);
   --color-primary-20: color-mix(in srgb, var(--color-primary) 20%, transparent);
   --color-primary-30: color-mix(in srgb, var(--color-primary) 30%, transparent);
-  --color-primary-40: color-mix(in srgb, var(--color-primary) 40%, transparent);
-  --color-primary-50: color-mix(in srgb, var(--color-primary) 50%, transparent);
-  --color-primary-60: color-mix(in srgb, var(--color-primary) 60%, transparent);
-  --color-primary-70: color-mix(in srgb, var(--color-primary) 70%, transparent);
-  --color-primary-80: color-mix(in srgb, var(--color-primary) 80%, transparent);
-  --color-primary-90: color-mix(in srgb, var(--color-primary) 90%, transparent);
 
   --color-primary-highlighted: #502d16;
   /* Text/icons on primary and primary-highlighted surfaces, same in both modes. */

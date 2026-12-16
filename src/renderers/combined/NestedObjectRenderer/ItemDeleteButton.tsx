@@ -11,7 +11,7 @@ const ItemDeleteButton = ({
         <button
           disabled={!enabled}
           onClick={callback}
-          className={`text-[#98A6AD] hover:text-plainfont grow items-center justify-center ${
+          className={`text-reducedfont hover:text-plainfont grow items-center justify-center ${
             enabled ? '' : 'opacity-40'
           } `}
         >

@@ -54,7 +54,7 @@ const FormComponentTitle = ({
         {onAdd == null ? (
           <></>
         ) : (
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 text-[#98A6AD] hover:text-plainfont">
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 text-reducedfont hover:text-plainfont">
             <button onClick={onAdd}>
               <svg
                 className="fill-current mr-3"

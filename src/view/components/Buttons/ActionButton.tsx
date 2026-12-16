@@ -46,7 +46,7 @@ const ActionButton = ({ actArgs, isLeft, isRight = false }: ActionButtonProps) =
   const content = isSending ? (
     <div
       style={{ borderWidth: 3 }}
-      className="absolute h-4 w-4 animate-spin rounded-full border-2 border-solid border-grey border-t-transparent ml-1 mt-0 pt-0"
+      className="absolute h-4 w-4 animate-spin rounded-full border-2 border-solid border-reducedfont border-t-transparent ml-1 mt-0 pt-0"
     ></div>
   ) : (
     <IconButtonImage icon={action.icon} title={action.title} enabled={actArgs.isAllowed} />

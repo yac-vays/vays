@@ -53,7 +53,7 @@ const IconButtonImage = ({
   enabled: boolean;
 }) => (
   <div
-    className={`rounded duration-300 hover:border-black hover:bg-transparent ${
+    className={`rounded duration-300 hover:bg-transparent ${
       enabled ? 'hover:scale-150' : ''
     }`}
     style={{ width: '100%' }}

@@ -239,7 +239,7 @@ const FormPane = memo(({ requestEditContext, setEditErrorMsg, setLoading }: Form
           }`}
         >
           {loadFailed ? (
-            <div className="w-full h-full items-center align-center">
+            <div className="w-full h-full items-center">
               {/* The schema/entity load failed (network, 5xx, ...): there is
                     nothing to edit yet, so retrying = loading the editor anew. */}
               <NoDataIndicator onRetry={reloadEditingView} />

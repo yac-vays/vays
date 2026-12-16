@@ -30,7 +30,7 @@ const PageHeaderTitle = ({ title, subText, children }: PageHeaderTitleProps) => 
         )}
       {actionsEl && children && createPortal(children, actionsEl)}
       {subText && (
-        <p className="mb-5 text-medium md:text-title-sm" style={{ whiteSpace: 'pre-wrap' }}>
+        <p className="mb-5 md:text-title-sm" style={{ whiteSpace: 'pre-wrap' }}>
           {subText}
         </p>
       )}

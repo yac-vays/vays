@@ -248,7 +248,7 @@ class ConfirmAlert extends Component<ConfirmationModalProps, ConfirmationModalSt
                     key={btn.label}
                     type="button"
                     title={btn.title}
-                    className="rounded-sm border border-stroke bg-primary-5 py-2 px-4 text-center font-medium text-plain transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black"
+                    className="rounded-sm border border-stroke bg-primary-5 py-2 px-4 text-center font-medium transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black"
                     onClick={() => this._extra(btn)}
                   >
                     {btn.label}
@@ -259,7 +259,7 @@ class ConfirmAlert extends Component<ConfirmationModalProps, ConfirmationModalSt
             <div className="-mx-3 flex flex-wrap gap-y-2">
               <div className="w-1/2 h-full px-3">
                 <button
-                  className="w-full rounded-sm border border-stroke bg-primary-5 p-3 text-center font-medium text-plain transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:border-danger dark:hover:bg-danger hover:scale-105"
+                  className="w-full rounded-sm border border-stroke bg-primary-5 p-3 text-center font-medium transition hover:border-meta-4 hover:bg-meta-4 hover:text-white dark:bg-meta-4 dark:hover:bg-white dark:hover:text-black hover:scale-105"
                   onClick={() => this._cancel()}
                 >
                   Cancel

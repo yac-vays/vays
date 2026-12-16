@@ -1,9 +1,6 @@
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
-import { setEditorSchema, yamlSchemaOptions } from '../utils/uris';
-import {
-  getCurrentContext,
-  getMonacoYaml,
-} from '../../../../../controller/local/EditController/editState';
+import { setEditorSchema, updateYamlSchema } from '../utils/uris';
+import { getCurrentContext } from '../../../../../controller/local/EditController/editState';
 import {
   currentSession,
   isStaleSession,
@@ -37,7 +34,7 @@ export default async function editorInitializeSchema(
       expectProgrammaticYamlWrite();
       ed.setValue(defaultStr);
     }
-    await getMonacoYaml().update(yamlSchemaOptions({}));
+    await updateYamlSchema({});
     return;
   }
   if (requestEditContext.mode === 'create') {

@@ -23,9 +23,24 @@ export function yamlSchemaOptions(schema: SchemasSettings['schema']): {
   return { schemas: [{ uri: YAML_SCHEMA_URI, schema, fileMatch: ['*'] }] };
 }
 
+let schemaUpdates: Promise<void> = Promise.resolve();
+
+/**
+ * Set the monaco-yaml schema. Serialized: `update()` disposes the worker, and a
+ * request still pending on a disposed worker never settles.
+ */
+export function updateYamlSchema(schema: SchemasSettings['schema']): Promise<void> {
+  const run = async () => {
+    await getMonacoYaml()?.update(yamlSchemaOptions(schema));
+  };
+  const next = schemaUpdates.then(run, run);
+  schemaUpdates = next.catch(() => {});
+  return next;
+}
+
 /** Make `jsonSchema` (as sent by YAC) the schema of the YAML editor. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function setEditorSchema(jsonSchema: any): Promise<void> | undefined {
+export function setEditorSchema(jsonSchema: any): Promise<void> {
   setCurrentJsonSchema(jsonSchema);
-  return getMonacoYaml()?.update(yamlSchemaOptions(patchSchemaForMonaco(jsonSchema)));
+  return updateYamlSchema(patchSchemaForMonaco(jsonSchema));
 }

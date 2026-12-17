@@ -1,4 +1,5 @@
 import { reportResponse } from '../controller/global/availability';
+import type { AdaptiveLimiter } from './adaptiveLimiter';
 import { showError } from '../controller/global/notification';
 import VAYS_CACHE from '../model/caching';
 import { getTokenFromStorage, isStoredTokenExpired } from '../session/login/tokenHandling';
@@ -33,20 +34,37 @@ function getHeaders(url: string): HeadersInit {
 /**
  * Perform the fetch as given (the headers are sent unchanged).
  * @returns The response, or null if the request could not be sent or answered
- * (an error toast was shown).
+ * (an error toast was shown unless `quiet`).
  */
 async function accessResource(
   url: string,
   method: string,
   headers: HeadersInit,
   requestBody: Nullable<string>,
+  quiet: boolean,
 ): Promise<Nullable<Response>> {
   try {
     return await fetch(url, { mode: 'cors', method, headers, body: requestBody ?? undefined });
   } catch {
-    showError('Network Error', `Cannot fetch data from backend ${url}.`);
+    if (!quiet) showError('Network Error', `Cannot fetch data from backend ${url}.`);
     return null;
   }
+}
+
+/** An ingress 429 lacks CORS headers and surfaces as a failed request (null). */
+export function isBusyResponse(resp: Nullable<Response>): boolean {
+  return resp == null || resp.status === 429;
+}
+
+export interface SendRequestOptions {
+  /** Network round-trips wait for a slot of this limiter (cache hits do not). */
+  limiter?: AdaptiveLimiter;
+  /** Jump the limiter's queue. */
+  priority?: boolean;
+  /** Drops the request while it waits for the limiter (null is returned). */
+  signal?: AbortSignal;
+  /** No toast if the request fails on the network level. */
+  quiet?: boolean;
 }
 
 /**
@@ -56,13 +74,15 @@ async function accessResource(
  * With a `cacheContext`, an earlier successful answer for the URL is returned
  * if there is one, and concurrent requests for the URL share one fetch.
  *
- * @returns The response, or null if there is none (an error toast was shown).
+ * @returns The response, or null if there is none (an error toast was shown,
+ * see `options.quiet`).
  **/
 export async function sendRequest(
   url: string,
   method: string = 'GET',
   requestBody: Nullable<string> = null,
   cacheContext: Nullable<string> = null,
+  options: SendRequestOptions = {},
 ): Promise<Response | null> {
   if (getTokenFromStorage() && isStoredTokenExpired()) {
     // Normally renewed in the background before it expires, but timers of
@@ -72,7 +92,9 @@ export async function sendRequest(
   if (getTokenFromStorage() && isStoredTokenExpired() && canRetryRenewal()) {
     // The renewal failed for a transient reason (e.g. the OIDC provider is
     // unreachable): the request cannot be sent, but the session is not over.
-    showError('Network Error', 'Cannot renew the session at the moment. Please try again.');
+    if (!options.quiet) {
+      showError('Network Error', 'Cannot renew the session at the moment. Please try again.');
+    }
     return null;
   }
   if (getTokenFromStorage() && isStoredTokenExpired()) {
@@ -99,9 +121,17 @@ export async function sendRequest(
   }
 
   const generation = cacheContext ? VAYS_CACHE.generation(cacheContext, url) : 0;
-  const headers = getHeaders(url);
-
-  const resp = await accessResource(url, method, headers, requestBody);
+  const { limiter, priority, signal, quiet = false } = options;
+  // Headers at send time: the token may be renewed while the request is queued.
+  const fetchIt = () => accessResource(url, method, getHeaders(url), requestBody, quiet);
+  let resp: Nullable<Response>;
+  try {
+    resp = limiter
+      ? await limiter.run(fetchIt, isBusyResponse, { priority, signal })
+      : await fetchIt();
+  } catch {
+    resp = null; // aborted while queued
+  }
 
   // Invalidated while in flight: a newer fetch owns the entry now.
   const current = cacheContext != null && VAYS_CACHE.generation(cacheContext, url) === generation;

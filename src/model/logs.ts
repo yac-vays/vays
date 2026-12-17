@@ -1,5 +1,6 @@
 import { typeCheck } from 'type-check';
 import { showError } from '../controller/global/notification';
+import { AdaptiveLimiter } from '../utils/adaptiveLimiter';
 import { sendRequest } from '../utils/authRequest';
 import { entityToastTitle } from '../utils/toastUtils';
 import {
@@ -143,34 +144,53 @@ export function getEntityLogID(entityName: string, requestContext: RequestContex
 /** Log IDs whose 404 already triggered a list reload. */
 const reportedGone = new Set<string>();
 
+/** Well below the ingress cap on concurrent requests per client (429), leaving room for the user's own. */
+const LOG_CONCURRENCY = 6;
+const logLimiters = new Map<string, AdaptiveLimiter>();
+
+export function logLimiter(yacURL: string): AdaptiveLimiter {
+  let limiter = logLimiters.get(yacURL);
+  if (!limiter) {
+    limiter = new AdaptiveLimiter({
+      maxConcurrency: LOG_CONCURRENCY,
+      recoverAfter: 5,
+      minBackoffMs: 2_000,
+      maxBackoffMs: 60_000,
+    });
+    logLimiters.set(yacURL, limiter);
+  }
+  return limiter;
+}
+
+/** `busy`: 429 or unreachable, nothing toasted, retry later; `failed`: handled (toasted unless quiet). */
+export type EntityLogsResult =
+  { kind: 'success'; logs: EntityLog[] } | { kind: 'busy' } | { kind: 'failed' };
+
 /**
  * @param quiet Do not toast a failure (background polls).
+ * @param priority Jump the queue of the backend's log fetches (explicit refreshes).
+ * @param signal Drops the fetch while it is still queued.
  */
 export async function getEntityLogs(
   entityName: string,
   requestContext: RequestContext,
   quiet: boolean = false,
-): Promise<EntityLog[] | null> {
+  priority: boolean = false,
+  signal?: AbortSignal,
+): Promise<EntityLogsResult> {
   const url = requestContext.yacURL;
 
-  if (url == null) return null;
+  if (url == null) return { kind: 'failed' };
 
   const resp: Nullable<Response> = await sendRequest(
     joinUrl(url, entityPath(requestContext.entityTypeName, entityName, 'logs')),
     'GET',
     null,
     LOGS_CACHE_KEY,
+    { limiter: logLimiter(url), priority, signal, quiet: true },
   );
 
-  if (resp == null) {
-    if (!quiet) {
-      showError(
-        entityToastTitle(requestContext, entityName),
-        `Fetching logs for ${entityName} failed: the backend could not be reached.`,
-      );
-    }
-    return null;
-  }
+  if (resp == null || resp.status === 429) return { kind: 'busy' };
 
   const logID = getLogID(url, requestContext.entityTypeName, entityName);
   if (resp.status == 404) {
@@ -181,7 +201,7 @@ export async function getEntityLogs(
       reportedGone.add(logID);
       invalidateEntityListCache(url, requestContext.entityTypeName);
     }
-    return null;
+    return { kind: 'failed' };
   }
   reportedGone.delete(logID);
 
@@ -193,9 +213,10 @@ export async function getEntityLogs(
   });
 
   if (result.kind === 'success') {
-    return typeCheckLog(await result.resp.json(), entityName);
+    const logs = typeCheckLog(await result.resp.json(), entityName);
+    return logs ? { kind: 'success', logs } : { kind: 'failed' };
   } else if (quiet) {
-    return null;
+    return { kind: 'failed' };
   } else if (result.kind === 'invalid-request') {
     // No validation error should happen here.
     showError('Internal Error', 'Error ID-VAL-GEL-01. Please file a bug report.');
@@ -210,7 +231,7 @@ export async function getEntityLogs(
       ),
     );
   }
-  return null;
+  return { kind: 'failed' };
 }
 
 function typeCheckLog(logs: unknown, entityName: string): Nullable<EntityLog[]> {

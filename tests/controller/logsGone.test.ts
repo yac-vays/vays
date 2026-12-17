@@ -38,9 +38,9 @@ it('reloads the list once when the logs of an entity answer 404, not on every po
 it('toasts a failed fetch only when it is not a background poll', async () => {
   fetchMock.mockImplementation(async () => new Response('{}', { status: 500 }));
 
-  expect(await getEntityLogs('web02', RC, true)).toBeNull();
+  expect(await getEntityLogs('web02', RC, true)).toEqual({ kind: 'failed' });
   expect(showError).not.toHaveBeenCalled();
 
-  expect(await getEntityLogs('web02', RC)).toBeNull();
+  expect(await getEntityLogs('web02', RC)).toEqual({ kind: 'failed' });
   expect(showError).toHaveBeenCalledTimes(1);
 });

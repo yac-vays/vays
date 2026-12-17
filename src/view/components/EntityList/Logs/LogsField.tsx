@@ -15,8 +15,11 @@ import { SYMBOL_SIZE, SymbolFrame, SymbolLoading, SymbolNone } from './renderers
 
 // Base interval between two background polls of an entity's logs (a little
 // random jitter is added so the rows don't all fire at once). Note that
-// responses are cached (LOGS_CACHE_TTL), so not every poll hits the network.
+// responses are cached (LOGS_CACHE_TTL), so not every poll hits the network,
+// and network fetches wait for the backend's log limiter (see logLimiter).
 const POLL_INTERVAL_MS = 10_000;
+// Minimum wait before an explicit load that found the backend busy is retried.
+const BUSY_RETRY_MS = 2_000;
 
 const LogsField = ({
   requestContext,
@@ -40,6 +43,8 @@ const LogsField = ({
   }, [requestContext.entityTypeName, requestContext.yacURL]);
   useEffect(() => {
     let mounted = true;
+    // Drops this row's fetch from the limiter queue once it is unmounted.
+    const abort = new AbortController();
     // Resolves the sleep the poll loop is currently in (if any), so a refresh
     // request can cut the wait short.
     let wake: (() => void) | null = null;
@@ -95,13 +100,25 @@ const LogsField = ({
 
         // Background polls fail silently: one toast per row every few
         // seconds would not tell the user anything new.
-        const logs = await getEntityLogs(entityName, requestContext, !forced);
+        const result = await getEntityLogs(
+          entityName,
+          requestContext,
+          !forced,
+          forced,
+          abort.signal,
+        );
         if (!mounted) return;
+        // Backend busy: an explicit load is retried (the spinner stays); a
+        // background poll just waits for the next tick.
+        if (result.kind === 'busy' && forced) {
+          await sleep(BUSY_RETRY_MS + Math.round(1000 * Math.random()));
+          continue;
+        }
         // A failed fetch keeps the logs shown so far.
-        if (logs !== null) {
+        if (result.kind === 'success') {
           const log: { [key: string]: EntityLog[] } = {};
 
-          for (const l of logs) {
+          for (const l of result.logs) {
             if (!log[l.name]) {
               log[l.name] = [];
             }
@@ -128,6 +145,7 @@ const LogsField = ({
 
     return () => {
       mounted = false;
+      abort.abort();
       unsubscribe();
       if (wake) wake();
     };

@@ -20,6 +20,15 @@
   );
 }
 
+/* Toastify's theme CSS is unlayered and beats Tailwind classes on the toast. */
+body {
+  --toastify-color-light: #FFFFFF;
+  --toastify-text-color-light: var(--color-plainfont);
+}
+body.dark {
+  --toastify-color-light: var(--color-box-input);
+}
+
 .Toastify__close-button>svg{
   fill: var(--color-reducedfont)!important;
   width:24px;

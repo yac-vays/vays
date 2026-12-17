@@ -26,6 +26,8 @@ export type ToastCallback = (
   link?: ToastLink,
 ) => void;
 
+const toastClass = 'sm:w-full max-w-[490px] border-solid border rounded-sm py-2 pl-2 pr-3 shadow-2';
+
 // create context
 const ToastContext = createContext<{ showToast: ToastCallback } | undefined>(undefined);
 
@@ -41,8 +43,7 @@ export const ToastContextProvider = ({ children }: { children: React.ReactNode }
       case ToastMode.SUCCESS: {
         toast(<SuccessNotification {...{ title, detail, link }} />, {
           icon: false,
-          className:
-            'sm:w-full max-w-[490px] bg-white border-solid border rounded-sm py-2 pl-2 pr-3 shadow-2 dark:bg-meta-4',
+          className: toastClass,
           toastId: hashCode(title + detail),
         });
         break;
@@ -50,8 +51,7 @@ export const ToastContextProvider = ({ children }: { children: React.ReactNode }
       case ToastMode.INFO: {
         toast(<SuccessNotification {...{ title, detail, link }} info />, {
           icon: false,
-          className:
-            'sm:w-full max-w-[490px] bg-white border-solid border rounded-sm py-2 pl-2 pr-3 shadow-2 dark:bg-meta-4',
+          className: toastClass,
           toastId: hashCode(title + detail),
         });
         break;
@@ -59,8 +59,7 @@ export const ToastContextProvider = ({ children }: { children: React.ReactNode }
       case ToastMode.WARNING: {
         toast(<ErrorNotification {...{ title, detail }} warning />, {
           icon: false,
-          className:
-            'sm:w-full max-w-[490px] bg-white border-solid border rounded-sm py-2 pl-2 pr-3 shadow-2 dark:bg-meta-4',
+          className: toastClass,
           toastId: hashCode(title + detail),
         });
         break;
@@ -68,8 +67,7 @@ export const ToastContextProvider = ({ children }: { children: React.ReactNode }
       case ToastMode.ERROR: {
         toast.error(<ErrorNotification {...{ title, detail }} />, {
           icon: false,
-          className:
-            'sm:w-full max-w-[490px] bg-white border-solid border rounded-sm py-2 pl-2 pr-3 shadow-2 dark:bg-meta-4',
+          className: toastClass,
           toastId: hashCode(title),
         });
       }
